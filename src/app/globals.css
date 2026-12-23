@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
 :root {
+  --brand-purple: #482880;
+  --brand-purple-light: #7b2cbf;
+  --brand-navy: #1a1a40;
+  --brand-violet: #9d4edd;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a40;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-light: var(--brand-purple-light);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-violet: var(--brand-violet);
+  --font-sans: var(--font-poppins);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #482880 0%, #7b2cbf 50%, #9d4edd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #482880 0%, #7b2cbf 100%);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(123, 44, 191, 0.12);
+}
+
+.glow-purple {
+  box-shadow: 0 0 60px rgba(123, 44, 191, 0.25);
 }

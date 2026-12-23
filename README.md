@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Interview Champs — Demo Website
 
-## Getting Started
+Premium SaaS-style landing page for client presentation.
 
-First, run the development server:
+## Quick start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customize content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit **`src/lib/data.ts`** — services, programs, testimonials, FAQ, stats, company names.
 
-## Learn More
+## Logo
 
-To learn more about Next.js, take a look at the following resources:
+Replace **`public/logo.png`** with your updated brand asset (same filename).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Brand colors
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Defined in **`src/app/globals.css`**:
 
-## Deploy on Vercel
+- Purple: `#482880` / `#7b2cbf`
+- Navy: `#1a1a40`
+- Violet accent: `#9d4edd`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy (Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push the `web` folder to GitHub
+2. Import on [vercel.com](https://vercel.com)
+3. Set env: `NEXT_PUBLIC_SITE_URL=https://your-domain.com`
+4. Deploy
+
+## Project structure
+
+```
+src/
+  app/           → layout, page, global styles
+  components/
+    layout/      → Header, Footer
+    sections/    → Hero, Services, FAQ, etc.
+    ui/          → Logo, Button, FadeIn
+  lib/
+    data.ts      → All placeholder content
+```
+
+## Demo note
+
+All copy, pricing, contact details, and success stories are placeholders for client review.

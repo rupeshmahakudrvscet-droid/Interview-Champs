@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SITE_CONFIG } from "@/lib/config";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -12,9 +13,8 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "Interview Champs | Crack Your Dream Job with Confidence",
-  description:
-    "Interview Champs helps students and professionals prepare for job interviews through mock interviews, technical prep, HR training, resume guidance, and placement support. Sankalp Humara - Har Bhartiya Ko Naukri.",
+  title: `${SITE_CONFIG.name} | Structured Interview Preparation & Career Guidance`,
+  description: `${SITE_CONFIG.description} ${SITE_CONFIG.slogan}.`,
   keywords: [
     "interview preparation",
     "mock interview",
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     "Interview Champs",
   ],
   openGraph: {
-    title: "Interview Champs",
-    description: "Sankalp Humara - Har Bhartiya Ko Naukri",
+    title: SITE_CONFIG.name,
+    description: SITE_CONFIG.slogan,
     images: ["/logo.png"],
   },
 };
@@ -34,7 +34,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${poppins.variable} scroll-smooth`}>
-      <body className="min-h-screen antialiased text-brand-navy">
+      <body className="min-h-screen antialiased text-brand-navy bg-white">
         <Header />
         <main>{children}</main>
         <Footer />

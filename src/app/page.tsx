@@ -3,9 +3,9 @@ import { Trust } from "@/components/sections/Trust";
 import { Services } from "@/components/sections/Services";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { WhyUs } from "@/components/sections/WhyUs";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { Approach } from "@/components/sections/Approach";
 import { Programs } from "@/components/sections/Programs";
-import { SuccessStories } from "@/components/sections/SuccessStories";
+import { Founder } from "@/components/sections/Founder";
 import { FAQ } from "@/components/sections/FAQ";
 import { CTA } from "@/components/sections/CTA";
 
@@ -17,9 +17,9 @@ export default function Home() {
       <Services />
       <HowItWorks />
       <WhyUs />
-      <Testimonials />
+      <Approach />
       <Programs />
-      <SuccessStories />
+      <Founder />
       <FAQ />
       <CTA />
     </>

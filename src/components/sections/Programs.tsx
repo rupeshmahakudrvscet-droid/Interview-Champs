@@ -8,42 +8,65 @@ import { Button } from "@/components/ui/Button";
 
 export function Programs() {
   return (
-    <section id="programs" className="py-20 md:py-28">
+    <section id="programs" className="py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <SectionHeading
             eyebrow="Programs"
-            title="Courses & Programs"
-            subtitle="Structured learning paths with placeholder pricing for your demo presentation."
+            title="Training Programs"
+            subtitle="Structured career preparation programs in the ₹4,000 fee range. Contact us for exact enrollment details and batch schedules."
           />
         </FadeIn>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PROGRAMS.map((p, i) => (
-            <FadeIn key={p.title} delay={i * 0.06}>
+            <FadeIn key={p.id} delay={i * 0.05}>
               <article
-                className={`relative flex h-full flex-col rounded-2xl border p-6 transition hover:shadow-xl ${
+                className={`relative flex h-full flex-col rounded-xl border p-7 transition-shadow hover:shadow-md ${
                   p.popular
-                    ? "border-brand-purple-light bg-gradient-to-b from-brand-purple/5 to-white shadow-lg"
-                    : "border-brand-purple/10 bg-white"
+                    ? "border-brand-purple bg-slate-50/70 shadow-sm ring-1 ring-brand-purple/20"
+                    : "border-slate-200 bg-white"
                 }`}
               >
                 {p.popular && (
-                  <span className="absolute -top-3 right-4 rounded-full gradient-bg px-3 py-1 text-xs font-bold text-white">
-                    Most Popular
+                  <span className="absolute -top-3 right-5 rounded-full bg-brand-purple px-3 py-1 text-xs font-semibold text-white">
+                    Featured Program
                   </span>
                 )}
-                <h3 className="text-lg font-bold text-brand-navy">{p.title}</h3>
-                <p className="mt-2 flex-1 text-sm text-slate-600">{p.description}</p>
-                <p className="mt-4 text-xs text-slate-500">{p.duration}</p>
-                <p className="mt-1 text-3xl font-bold gradient-text">{p.price}</p>
-                <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                  {["Live sessions", "Mock interviews", "Certificate"].map((f) => (
-                    <li key={f} className="flex items-center gap-2">
-                      <Check size={16} className="text-brand-purple-light" /> {f}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    {p.duration}
+                  </span>
+                </div>
+                <h3 className="mt-2 text-xl font-bold text-brand-navy">
+                  {p.title}
+                </h3>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                  {p.description}
+                </p>
+
+                <div className="mt-6 border-t border-slate-200/80 pt-5">
+                  <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                    Program Fee
+                  </p>
+                  <p className="mt-1 text-3xl font-bold tracking-tight text-brand-purple tabular-nums">
+                    {p.price}
+                  </p>
+                </div>
+
+                <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
+                  {p.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check size={16} className="mt-0.5 shrink-0 text-brand-purple" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-                <Button href="#cta" className="mt-6 w-full" variant={p.popular ? "primary" : "secondary"}>
+
+                <Button
+                  href="#cta"
+                  className="mt-7 w-full"
+                  variant={p.popular ? "primary" : "secondary"}
+                >
                   Enroll Now
                 </Button>
               </article>

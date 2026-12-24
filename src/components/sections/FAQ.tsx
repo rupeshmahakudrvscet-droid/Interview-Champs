@@ -11,39 +11,41 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20 md:py-28">
+    <section id="faq" className="border-t border-slate-200/80 bg-slate-50 py-20 md:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <SectionHeading
             eyebrow="FAQ"
             title="Frequently Asked Questions"
-            subtitle="Quick answers for your client demo — customize anytime."
+            subtitle="Clear answers about our programs, mock interviews, and enrollment process."
           />
         </FadeIn>
         <div className="space-y-3">
           {FAQS.map((item, i) => (
-            <FadeIn key={item.q} delay={i * 0.05}>
-              <div className="rounded-2xl border border-brand-purple/10 overflow-hidden">
+            <FadeIn key={item.q} delay={i * 0.04}>
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left font-semibold text-brand-navy hover:bg-slate-50 transition"
+                  className="flex w-full items-center justify-between gap-4 p-5 text-left font-semibold text-brand-navy transition-colors hover:bg-slate-50"
                   onClick={() => setOpen(open === i ? null : i)}
                   aria-expanded={open === i}
                 >
-                  {item.q}
+                  <span>{item.q}</span>
                   <ChevronDown
                     size={20}
-                    className={cn("shrink-0 transition", open === i && "rotate-180")}
+                    className={cn("shrink-0 text-slate-500 transition-transform", open === i && "rotate-180")}
                   />
                 </button>
                 <div
                   className={cn(
-                    "grid transition-all",
+                    "grid transition-all duration-200",
                     open === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   )}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-slate-600">{item.a}</p>
+                    <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600">
+                      {item.a}
+                    </p>
                   </div>
                 </div>
               </div>

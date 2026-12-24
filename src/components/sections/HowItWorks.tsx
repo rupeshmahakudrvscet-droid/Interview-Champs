@@ -6,30 +6,29 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-gradient-to-b from-slate-50 to-white py-20 md:py-28">
+    <section id="how-it-works" className="border-y border-slate-200/80 bg-slate-50 py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <SectionHeading
-            eyebrow="Process"
-            title="How It Works"
-            subtitle="Three simple steps from preparation to placement-ready confidence."
+            eyebrow="How It Works"
+            title="A Simple, Structured Learning Process"
+            subtitle="Three clear steps from initial assessment to confident interview performance."
           />
         </FadeIn>
-        <div className="relative">
-          <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-brand-purple via-brand-purple-light to-transparent lg:block" />
-          <div className="grid gap-8 lg:grid-cols-3">
-            {STEPS.map((step, i) => (
-              <FadeIn key={step.step} delay={i * 0.1}>
-                <div className="relative glass rounded-2xl p-8 text-center lg:text-left">
-                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full gradient-bg text-xl font-bold text-white lg:mx-0">
-                    {step.step}
-                  </div>
-                  <h3 className="text-xl font-bold text-brand-navy">{step.title}</h3>
-                  <p className="mt-3 text-slate-600">{step.description}</p>
+        <div className="grid gap-6 lg:grid-cols-3">
+          {STEPS.map((step, i) => (
+            <FadeIn key={step.step} delay={i * 0.08}>
+              <div className="h-full rounded-xl border border-slate-200 bg-white p-8 shadow-xs">
+                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-brand-purple text-base font-bold text-white">
+                  0{step.step}
                 </div>
-              </FadeIn>
-            ))}
-          </div>
+                <h3 className="text-xl font-bold text-brand-navy">{step.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  {step.description}
+                </p>
+              </div>
+            </FadeIn>
+          ))}
         </div>
       </div>
     </section>

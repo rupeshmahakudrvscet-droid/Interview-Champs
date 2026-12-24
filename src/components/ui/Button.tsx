@@ -17,19 +17,32 @@ export function Button({
   onClick,
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple-light";
+    "inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple";
   const variants = {
     primary:
-      "gradient-bg text-white shadow-lg hover:shadow-xl hover:scale-[1.02] glow-purple",
+      "bg-brand-purple text-white shadow-sm hover:bg-brand-navy",
     secondary:
-      "glass text-brand-navy border border-brand-purple/20 hover:border-brand-purple-light hover:bg-white",
-    ghost: "text-brand-navy hover:text-brand-purple-light",
+      "bg-white text-brand-navy border border-slate-200 shadow-sm hover:border-brand-purple hover:text-brand-purple",
+    ghost: "text-brand-navy hover:text-brand-purple",
   };
   const cls = cn(base, variants[variant], className);
 
   if (href) {
+    if (href.startsWith("http")) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cls}
+          onClick={onClick}
+        >
+          {children}
+        </a>
+      );
+    }
     return (
-      <Link href={href} className={cls}>
+      <Link href={href} className={cls} onClick={onClick}>
         {children}
       </Link>
     );

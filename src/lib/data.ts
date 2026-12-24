@@ -7,41 +7,46 @@ import {
   MessageCircle,
   Briefcase,
   GraduationCap,
+  Target,
+  Compass,
+  ClipboardCheck,
+  UserCheck,
   type LucideIcon,
 } from "lucide-react";
+import { PRICING_CONFIG } from "./config";
 
 export const NAV_LINKS = [
   { label: "Services", href: "#services" },
   { label: "How It Works", href: "#how-it-works" },
+  { label: "Approach", href: "#approach" },
   { label: "Programs", href: "#programs" },
-  { label: "Success Stories", href: "#success" },
+  { label: "Founder", href: "#founder" },
   { label: "FAQ", href: "#faq" },
 ];
 
-export const TRUST_COMPANIES = [
-  "Google",
-  "Amazon",
-  "Microsoft",
-  "TCS",
-  "Infosys",
-  "Wipro",
-  "Accenture",
-  "Flipkart",
+export const AUDIENCE_SEGMENTS = [
+  {
+    title: "College Students",
+    description: "Build core technical, aptitude, and communication readiness ahead of campus drives.",
+  },
+  {
+    title: "Fresh Graduates",
+    description: "Bridge the gap between academic knowledge and real-world interview expectations.",
+  },
+  {
+    title: "Job Seekers",
+    description: "Strengthen your resume, interview structure, and confidence for upcoming opportunities.",
+  },
+  {
+    title: "Working Professionals",
+    description: "Prepare methodically for role transitions, technical evaluations, and HR discussions.",
+  },
 ];
 
-export const STATS = [
-  { value: "10,000+", label: "Students Guided" },
-  { value: "5,000+", label: "Mock Interviews" },
-  { value: "90%", label: "Confidence Improvement" },
-  { value: "24/7", label: "Placement Assistance" },
-];
-
-export const FEATURES = [
-  "Real interview simulation",
-  "Expert mentors",
-  "Personalized feedback",
-  "Affordable pricing",
-  "Beginner to advanced support",
+export const HERO_HIGHLIGHTS = [
+  { icon: Target, title: "Structured Preparation", subtitle: "Clear, step-by-step roadmaps" },
+  { icon: Mic, title: "Mock Interview Practice", subtitle: "Realistic 1-on-1 simulations" },
+  { icon: Compass, title: "Career Guidance", subtitle: "Practical, focused support" },
 ];
 
 export type Service = {
@@ -55,196 +60,246 @@ export const SERVICES: Service[] = [
     icon: Mic,
     title: "Mock Interviews",
     description:
-      "Practice with industry experts in realistic interview environments tailored to your role.",
+      "Practice in realistic interview environments tailored to your target role, followed by constructive feedback.",
   },
   {
     icon: Code2,
     title: "Technical Interview Prep",
     description:
-      "Master DSA, system design, and coding rounds with structured practice sessions.",
+      "Strengthen data structures, algorithms, problem-solving, and core technical concepts through structured practice.",
   },
   {
     icon: Users,
     title: "HR Interview Training",
     description:
-      "Build confidence for behavioral rounds, STAR answers, and company culture fit.",
+      "Prepare clear, authentic responses for behavioral questions, situational scenarios, and HR discussions.",
   },
   {
     icon: FileText,
     title: "Resume Building",
     description:
-      "Craft ATS-friendly resumes that highlight your strengths and land more callbacks.",
+      "Structure your resume clearly so your projects, skills, and academic or work background stand out.",
   },
   {
     icon: Calculator,
     title: "Aptitude Preparation",
     description:
-      "Sharpen quantitative, logical, and verbal skills for campus and off-campus drives.",
+      "Sharpen quantitative, logical reasoning, and verbal ability for campus and off-campus assessments.",
   },
   {
     icon: MessageCircle,
     title: "Communication Skills",
     description:
-      "Improve fluency, clarity, and professional presence for every interview stage.",
+      "Develop clarity, structure, and composure so you can articulate your thoughts effectively.",
   },
   {
     icon: Briefcase,
-    title: "Placement Guidance",
+    title: "Career Readiness",
     description:
-      "Navigate job applications, referrals, and offer negotiations with expert support.",
+      "Understand hiring expectations, application strategies, and how to approach each stage of selection.",
   },
   {
     icon: GraduationCap,
-    title: "Career Mentorship",
+    title: "Personalized Guidance",
     description:
-      "Get long-term career roadmaps from mentors who have cracked top companies.",
+      "Receive practical learning roadmaps aligned with your current skill level and career goals.",
   },
 ];
 
 export const STEPS = [
   {
     step: 1,
-    title: "Choose Your Interview Track",
+    title: "Choose Your Preparation Track",
     description:
-      "Select technical, HR, campus, or full-stack prep based on your target role and timeline.",
+      "Select the focus area that matches your goals — campus placements, technical coding, HR rounds, or resume readiness.",
   },
   {
     step: 2,
-    title: "Practice with Experts",
+    title: "Practice Through Mock Sessions",
     description:
-      "Attend live mock interviews and workshops led by professionals from top companies.",
+      "Participate in structured mock interviews and guided preparation sessions designed to mirror real interview formats.",
   },
   {
     step: 3,
-    title: "Get Feedback & Improve",
+    title: "Refine With Actionable Feedback",
     description:
-      "Receive detailed scorecards and action plans to close gaps before your real interview.",
+      "Review specific strengths and improvement areas with clear next steps to build steady confidence.",
   },
 ];
 
-export const TESTIMONIALS = [
+export const PILLARS = [
   {
-    name: "Priya Sharma",
-    role: "SDE at Amazon",
-    quote:
-      "Interview Champs mock sessions felt exactly like my real Amazon loop. The feedback was brutally honest and incredibly useful.",
-    rating: 5,
+    title: "Structured Career Preparation",
+    description: "Organized learning paths instead of scattered, last-minute guesswork.",
   },
   {
-    name: "Rahul Verma",
-    role: "Campus Placed at TCS",
-    quote:
-      "From nervous fresher to confident candidate in 6 weeks. The HR training and aptitude prep made all the difference.",
-    rating: 5,
+    title: "Practice. Prepare. Perform.",
+    description: "Consistent mock practice that turns hesitation into composed delivery.",
   },
   {
-    name: "Ananya Patel",
-    role: "Product Analyst at Flipkart",
-    quote:
-      "Resume review plus mock interviews helped me pivot careers. Affordable, professional, and genuinely caring mentors.",
-    rating: 5,
+    title: "Realistic Interview Simulation",
+    description: "Sessions modeled after actual technical and HR evaluation rounds.",
   },
   {
-    name: "Vikram Singh",
-    role: "Backend Engineer at Microsoft",
-    quote:
-      "DSA program structure is top-notch. I cleared 3 technical rounds because I had practiced the exact question patterns.",
-    rating: 5,
+    title: "Focused Personal Guidance",
+    description: "Constructive feedback tailored to your individual pace and target role.",
   },
 ];
 
-export const PROGRAMS = [
+export const FEATURES = [
+  "Real interview simulation",
+  "Structured preparation framework",
+  "Personalized, actionable feedback",
+  "Accessible program structure",
+  "Support from fundamentals to advanced rounds",
+  "Practical resume & communication focus",
+];
+
+export const APPROACH_PILLARS: Service[] = [
   {
+    icon: Target,
+    title: "Structured Interview Preparation",
+    description:
+      "A clear, step-by-step preparation framework covering every stage from initial screening to final interviews.",
+  },
+  {
+    icon: Code2,
+    title: "Technical Skill Development",
+    description:
+      "Focused practice on problem-solving, core CS fundamentals, and explaining your thought process clearly.",
+  },
+  {
+    icon: Mic,
+    title: "Mock Interview Practice",
+    description:
+      "Simulated interview sessions that help you manage time, handle follow-up questions, and stay calm under pressure.",
+  },
+  {
+    icon: FileText,
+    title: "Resume Improvement",
+    description:
+      "Detailed guidance to present your skills, projects, and experience in a clean, recruiter-friendly format.",
+  },
+  {
+    icon: UserCheck,
+    title: "HR Interview Preparation",
+    description:
+      "Practical training on self-introduction, behavioral questions, strengths, and professional communication.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Personalized Learning Guidance",
+    description:
+      "Individualized feedback and study direction so you know exactly what to improve before your next interview.",
+  },
+];
+
+export type Program = {
+  id: string;
+  title: string;
+  description: string;
+  price: string;
+  duration: string;
+  popular: boolean;
+  highlights: string[];
+};
+
+export const PROGRAMS: Program[] = [
+  {
+    id: "placement-prep",
     title: "Placement Preparation Program",
-    description: "End-to-end campus & off-campus placement readiness.",
-    price: "₹4,999",
-    duration: "8 weeks",
+    description:
+      "Comprehensive preparation covering aptitude, technical fundamentals, mock interviews, and HR readiness for campus and off-campus opportunities.",
+    price: PRICING_CONFIG.programs.placementPrep.displayPrice,
+    duration: "8 Weeks",
     popular: true,
+    highlights: [
+      "Structured end-to-end curriculum",
+      "Technical & HR mock interviews",
+      "Resume review & feedback",
+    ],
   },
   {
-    title: "DSA + Coding Interview Program",
-    description: "Intensive coding interview mastery with live mocks.",
-    price: "₹6,999",
-    duration: "10 weeks",
+    id: "dsa-coding",
+    title: "DSA & Coding Interview Program",
+    description:
+      "Focused data structures, algorithms, and problem-solving practice designed to help you approach technical coding rounds with clarity.",
+    price: PRICING_CONFIG.programs.dsaCoding.displayPrice,
+    duration: "10 Weeks",
     popular: false,
+    highlights: [
+      "Pattern-based DSA practice",
+      "Timed coding mock sessions",
+      "Code & approach review",
+    ],
   },
   {
-    title: "HR Mastery",
-    description: "Behavioral interviews, STAR method, and soft skills.",
-    price: "₹2,499",
-    duration: "4 weeks",
+    id: "hr-mastery",
+    title: "HR Interview Mastery",
+    description:
+      "Practical training for behavioral rounds, structured storytelling, communication clarity, and confident self-presentation.",
+    price: PRICING_CONFIG.programs.hrMastery.displayPrice,
+    duration: "4 Weeks",
     popular: false,
+    highlights: [
+      "Behavioral & STAR framework",
+      "1-on-1 HR mock practice",
+      "Communication feedback",
+    ],
   },
   {
-    title: "Resume Booster",
-    description: "Professional resume rewrite + LinkedIn optimization.",
-    price: "₹1,499",
-    duration: "1 week",
-    popular: false,
-  },
-  {
+    id: "campus-training",
     title: "Campus Placement Training",
-    description: "Aptitude, GD, PI prep for college placement season.",
-    price: "₹3,999",
-    duration: "6 weeks",
+    description:
+      "Targeted preparation for college placement seasons including aptitude, group discussion readiness, and personal interviews.",
+    price: PRICING_CONFIG.programs.campusTraining.displayPrice,
+    duration: "6 Weeks",
     popular: false,
-  },
-];
-
-export const SUCCESS_STORIES = [
-  {
-    name: "Amit Kumar",
-    college: "NIT Patna",
-    placed: "Google",
-    package: "₹45 LPA",
-    image: "AK",
+    highlights: [
+      "Aptitude & reasoning drills",
+      "GD & interview readiness",
+      "Personalized improvement plan",
+    ],
   },
   {
-    name: "Sneha Reddy",
-    college: "VIT Vellore",
-    placed: "Microsoft",
-    package: "₹38 LPA",
-    image: "SR",
-  },
-  {
-    name: "Karan Mehta",
-    college: "DTU Delhi",
-    placed: "Amazon",
-    package: "₹32 LPA",
-    image: "KM",
-  },
-  {
-    name: "Divya Nair",
-    college: "SRM Chennai",
-    placed: "Infosys",
-    package: "₹9.5 LPA",
-    image: "DN",
+    id: "resume-career",
+    title: "Resume & Career Preparation",
+    description:
+      "Dedicated guidance to refine your resume, align your profile with target roles, and build a structured job-search plan.",
+    price: PRICING_CONFIG.programs.resumeCareer.displayPrice,
+    duration: "2 Weeks",
+    popular: false,
+    highlights: [
+      "ATS-friendly resume structuring",
+      "Profile & project presentation",
+      "Career roadmap session",
+    ],
   },
 ];
 
 export const FAQS = [
   {
-    q: "Who is Interview Champs for?",
-    a: "Students, freshers, and working professionals preparing for campus placements, job switches, or upskilling interviews at top companies.",
+    q: "Who is Interview Champs designed for?",
+    a: "Interview Champs is built for college students, fresh graduates, job seekers, and working professionals preparing for campus placements, technical rounds, HR interviews, or career transitions.",
   },
   {
     q: "How do mock interviews work?",
-    a: "Book a slot, share your resume and target role, and attend a live 45–60 minute session with an expert mentor followed by a detailed feedback report.",
+    a: "You share your target role and background, attend a structured mock interview session, and receive clear, actionable feedback on your technical clarity, communication, and areas for improvement.",
   },
   {
     q: "Are sessions conducted online?",
-    a: "Yes. All programs and mock interviews are conducted online via video call, making them accessible across India.",
+    a: "Yes. All preparation programs and mock interview sessions are conducted online, making them accessible to learners across India.",
   },
   {
-    q: "Can I get a free trial session?",
-    a: "Yes. Book a free introductory mock interview to experience our methodology before enrolling in a program.",
+    q: "Can I book an introductory mock interview before enrolling?",
+    a: "Yes. You can reach out to book an introductory mock interview session to experience our structured approach before selecting a full program.",
   },
   {
-    q: "Do you help with placement referrals?",
-    a: "We provide placement guidance, resume optimization, and interview readiness. Referral support varies by program tier.",
+    q: "What is covered in the programs?",
+    a: "Depending on the track you choose, programs cover technical and DSA preparation, HR interview training, aptitude practice, resume improvement, and personalized career guidance.",
   },
   {
-    q: "What is the refund policy?",
-    a: "Demo policy: Full refund within 7 days of enrollment if you are unsatisfied with the first two sessions (terms apply).",
+    q: "How can I enroll or get fee details?",
+    a: "Our programs fall in the ₹4,000 range. Please contact us via email at manishkumarkanjilal@gmail.com or call +91 7564967361 to discuss your goals and receive enrollment details.",
   },
 ];

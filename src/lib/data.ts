@@ -11,6 +11,7 @@ import {
   Compass,
   ClipboardCheck,
   UserCheck,
+  Cpu,
   type LucideIcon,
 } from "lucide-react";
 import { PRICING_CONFIG } from "./config";
@@ -61,6 +62,12 @@ export const SERVICES: Service[] = [
     title: "Mock Interviews",
     description:
       "Practice in realistic interview environments tailored to your target role, followed by constructive feedback.",
+  },
+  {
+    icon: Cpu,
+    title: "Take Job with AI",
+    description:
+      "Learn how to use modern AI tools to tailor your resume, practice smart interview workflows, and accelerate your job readiness.",
   },
   {
     icon: Code2,

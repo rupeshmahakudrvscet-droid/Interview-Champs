@@ -18,7 +18,7 @@ export const FOUNDER_CONFIG = {
   name: "MANISH KUMAR KANJILAL",
   role: "Founder, Interview Champs",
   highlight:
-    "Selected at world's top unicorns — Physics Wallah and BYJU'S — at the very first chance.",
+    "Selected in world's top unicorns — Physics Wallah and BYJU'S — in the very first chance.",
   imageSrc: "/founder.jpg" as string | null,
   imageAlt: "Manish Kumar Kanjilal, Founder of Interview Champs",
   paragraphs: [
@@ -30,12 +30,12 @@ export const FOUNDER_CONFIG = {
 
 /**
  * Editable course pricing configuration.
- * First program displays "₹3,XXX" and other programs display "₹X,XXX".
+ * All programs display "₹X,XXX" confidential pricing.
  * To publish exact fees later, update `displayPrice` for each program below.
  */
 export const PRICING_CONFIG = {
   programs: {
-    placementPrep: { displayPrice: "₹3,XXX" },
+    placementPrep: { displayPrice: "XXX" },
     takingJobWithAi: { displayPrice: "₹X,XXX" },
     dsaCoding: { displayPrice: "₹X,XXX" },
     hrMastery: { displayPrice: "₹X,XXX" },

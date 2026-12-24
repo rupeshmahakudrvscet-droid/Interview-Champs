@@ -16,65 +16,54 @@ export function Hero() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="lg:col-span-6">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: slowEase }}
-            className="mb-5 flex justify-center lg:justify-start"
+            transition={{ duration: 0.75, ease: slowEase }}
+            className="mb-6 flex justify-center lg:justify-start"
           >
             <span className="inline-flex items-center rounded-full border border-brand-purple/20 bg-brand-purple/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-brand-purple sm:text-sm">
               {SITE_CONFIG.slogan}
             </span>
           </motion.div>
 
-          <div className="space-y-4 text-center lg:text-left">
+          <div className="space-y-5 text-center lg:text-left">
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, delay: 0.15, ease: slowEase }}
-              className="text-2xl font-bold leading-snug tracking-tight text-brand-navy sm:text-3xl lg:text-[2.15rem] lg:leading-[1.28]"
+              initial={{ opacity: 0, y: 26, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.95, delay: 0.15, ease: slowEase }}
+              className="text-2xl font-bold leading-snug tracking-tight text-brand-navy sm:text-3xl lg:text-[2.2rem] lg:leading-[1.3]"
             >
-              You would have heard AI would take away your jobs in the coming
-              time,{" "}
+              &ldquo;You would have heard AI would take away your jobs in the
+              coming time,{" "}
               <span className="text-brand-purple">
-                but what if we say we can take a job with the help of AI itself?
+                but what if we say we can take a job with the help of AI itself?&rdquo;
               </span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.0, delay: 0.55, ease: slowEase }}
+              initial={{ opacity: 0, x: -16, filter: "blur(4px)" }}
+              animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.85, delay: 0.55, ease: slowEase }}
               className="text-lg font-semibold italic text-slate-700 sm:text-xl"
             >
-              Interesting, na?
+              &ldquo;Interesting, na?&rdquo;
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.0, delay: 0.9, ease: slowEase }}
-              className="text-lg font-bold tracking-tight text-brand-purple sm:text-xl"
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.85, delay: 0.9, ease: slowEase }}
+              className="inline-block rounded-lg border border-brand-purple/20 bg-brand-purple/5 px-4 py-2 text-lg font-bold tracking-tight text-brand-purple sm:text-xl"
             >
-              Do join Interview Champs today!
+              &ldquo;Do join Interview Champs today!&rdquo;
             </motion.p>
           </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.0, delay: 1.15, ease: slowEase }}
-            className="mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-slate-600 lg:mx-0 lg:text-left"
-          >
-            Prepare for your next career opportunity with structured interview
-            practice, technical preparation, resume guidance and focused career
-            development.
-          </motion.p>
-
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.35, ease: slowEase }}
-            className="mt-8 flex flex-col items-center gap-3.5 sm:flex-row sm:justify-center lg:justify-start"
+            transition={{ duration: 0.85, delay: 1.15, ease: slowEase }}
+            className="mt-9 flex flex-col items-center gap-3.5 sm:flex-row sm:justify-center lg:justify-start"
           >
             <Button href={SITE_CONFIG.mockInterviewFormUrl} className="w-full sm:w-auto">
               Book a Free Mock Interview <ArrowRight size={17} />
@@ -84,7 +73,12 @@ export function Hero() {
             </Button>
           </motion.div>
 
-          <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 1.35, ease: slowEase }}
+            className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3"
+          >
             {HERO_HIGHLIGHTS.map((item) => (
               <div
                 key={item.title}
@@ -99,7 +93,7 @@ export function Hero() {
                 </div>
               </div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         <FadeIn delay={0.2} className="lg:col-span-6">

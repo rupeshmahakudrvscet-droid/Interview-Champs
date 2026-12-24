@@ -16,7 +16,7 @@ export function Services() {
             subtitle="Comprehensive support covering technical problem-solving, HR communication, and overall career readiness."
           />
         </FadeIn>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <FadeIn key={s.title} delay={i * 0.04}>
               <article className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:border-brand-purple/30 hover:shadow-md">

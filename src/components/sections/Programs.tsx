@@ -14,7 +14,7 @@ export function Programs() {
           <SectionHeading
             eyebrow="Programs"
             title="Training Programs"
-            subtitle="Structured career preparation programs in the ₹4,000 fee range. Contact us for exact enrollment details and batch schedules."
+            subtitle="Structured career preparation programs designed for students and job seekers. Contact us for exact enrollment details and batch schedules."
           />
         </FadeIn>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -30,6 +30,11 @@ export function Programs() {
                 {p.popular && (
                   <span className="absolute -top-3 right-5 rounded-full bg-brand-purple px-3 py-1 text-xs font-semibold text-white">
                     Featured Program
+                  </span>
+                )}
+                {p.addOn && (
+                  <span className="absolute -top-3 right-5 rounded-full bg-brand-navy px-3 py-1 text-xs font-semibold text-white">
+                    Add-On Program
                   </span>
                 )}
                 <div className="flex items-center justify-between gap-2">

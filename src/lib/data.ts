@@ -201,6 +201,7 @@ export type Program = {
   price: string;
   duration: string;
   popular: boolean;
+  addOn?: boolean;
   highlights: string[];
 };
 
@@ -217,6 +218,21 @@ export const PROGRAMS: Program[] = [
       "Structured end-to-end curriculum",
       "Technical & HR mock interviews",
       "Resume review & feedback",
+    ],
+  },
+  {
+    id: "taking-job-with-ai",
+    title: "Taking Job with AI",
+    description:
+      "Add-on program teaching you how to leverage modern AI tools for smarter interview preparation, resume tailoring, and faster job readiness.",
+    price: PRICING_CONFIG.programs.takingJobWithAi.displayPrice,
+    duration: "4 Weeks • Add-On",
+    popular: false,
+    addOn: true,
+    highlights: [
+      "AI-assisted resume & profile tailoring",
+      "Smart interview practice workflows",
+      "Practical AI productivity for job seekers",
     ],
   },
   {
@@ -300,6 +316,6 @@ export const FAQS = [
   },
   {
     q: "How can I enroll or get fee details?",
-    a: "Our programs fall in the ₹4,000 range. Please contact us via email at manishkumarkanjilal@gmail.com or call +91 7564967361 to discuss your goals and receive enrollment details.",
+    a: "Please contact us via email at manishkumarkanjilal@gmail.com or call +91 7564967361 to discuss your goals and receive enrollment and fee details.",
   },
 ];

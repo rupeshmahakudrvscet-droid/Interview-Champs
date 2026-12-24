@@ -17,9 +17,9 @@ export const SITE_CONFIG = {
 export const FOUNDER_CONFIG = {
   name: "MANISH KUMAR KANJILAL",
   role: "Founder, Interview Champs",
-  // To display an authentic founder photograph, place the image at `public/founder.jpg`
-  // and set `imageSrc` to "/founder.jpg". Leave as `null` to show the monogram placeholder.
-  imageSrc: null as string | null,
+  highlight:
+    "Selected at world's top unicorns — Physics Wallah and BYJU'S — at the very first chance.",
+  imageSrc: "/founder.jpg" as string | null,
   imageAlt: "Manish Kumar Kanjilal, Founder of Interview Champs",
   paragraphs: [
     "Interview Champs is built around a simple belief: every aspiring professional deserves the opportunity to prepare, practice and present their abilities with confidence.",
@@ -30,16 +30,16 @@ export const FOUNDER_CONFIG = {
 
 /**
  * Editable course pricing configuration.
- * Currently displays confidential range pricing ("₹4,XXX") across all programs.
+ * First program displays "₹3,XXX" and other programs display "₹X,XXX".
  * To publish exact fees later, update `displayPrice` for each program below.
  */
 export const PRICING_CONFIG = {
-  confidentialDisplay: "₹4,XXX",
   programs: {
-    placementPrep: { displayPrice: "₹4,XXX" },
-    dsaCoding: { displayPrice: "₹4,XXX" },
-    hrMastery: { displayPrice: "₹4,XXX" },
-    campusTraining: { displayPrice: "₹4,XXX" },
-    resumeCareer: { displayPrice: "₹4,XXX" },
+    placementPrep: { displayPrice: "₹3,XXX" },
+    takingJobWithAi: { displayPrice: "₹X,XXX" },
+    dsaCoding: { displayPrice: "₹X,XXX" },
+    hrMastery: { displayPrice: "₹X,XXX" },
+    campusTraining: { displayPrice: "₹X,XXX" },
+    resumeCareer: { displayPrice: "₹X,XXX" },
   },
 } as const;

@@ -67,6 +67,9 @@ export function Founder() {
                   <p className="mt-1 text-sm font-medium text-slate-200">
                     {FOUNDER_CONFIG.role}
                   </p>
+                  <p className="mt-3 inline-block rounded-lg border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-medium text-slate-100 sm:text-sm">
+                    {FOUNDER_CONFIG.highlight}
+                  </p>
                 </div>
               </div>
             </div>

@@ -35,7 +35,7 @@ export const FOUNDER_CONFIG = {
  */
 export const PRICING_CONFIG = {
   programs: {
-    placementPrep: { displayPrice: "XXX" },
+    placementPrep: { displayPrice: "₹XXX" },
     takingJobWithAi: { displayPrice: "₹X,XXX" },
     dsaCoding: { displayPrice: "₹X,XXX" },
     hrMastery: { displayPrice: "₹X,XXX" },
